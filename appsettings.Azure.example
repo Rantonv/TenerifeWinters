@@ -1,0 +1,30 @@
+# ================================================
+# Archivo de configuración para Azure (Producción)
+# ================================================
+# Este archivo muestra cómo configurar los valores
+# en Azure App Service. NO incluir secretos reales aquí.
+# ================================================
+
+# Key Vault URI
+KeyVault__Uri=https://kv-tiendaropa.vault.azure.net/
+
+# Los siguientes valores se obtienen del Key Vault automáticamente
+# cuando la aplicación tiene acceso a Key Vault con Managed Identity
+
+# Valores almacenados en Key Vault:
+# - SqlDatabase--ConnectionString
+# - ServiceBus--ConnectionString  
+# - ServiceBus--QueueName
+
+# ================================================
+# Comandos para configurar en Azure App Service
+# ================================================
+
+# az webapp config appsettings set --name app-tiendaropa --resource-group rg-tiendaropa --settings \
+#   KeyVault__Uri="https://kv-tiendaropa.vault.azure.net/"
+
+# ================================================
+# Variables de entorno opcionales
+# ================================================
+# ASPNETCORE_ENVIRONMENT=Production
+# ASPNETCORE_URLS=http://+:80
